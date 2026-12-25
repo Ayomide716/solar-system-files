@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    {"source": "/get", "destination": "https://raw.githubusercontent.com/Ayomide716/solar-system-files/main/app/Solar-System-Live-1.1.apk", "permanent": false}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [
+      {"key": "Referrer-Policy", "value": "no-referrer"},
+      {"key": "X-Content-Type-Options", "value": "nosniff"},
+      {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src intent:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}
+    ]},
+    {"source": "/a/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
+  ]
+}

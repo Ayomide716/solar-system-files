@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solar System Live for Android</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fly to the planets, fall through their clouds and land on other worlds. Free for Android.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Solar System Live">
+<meta property="og:description" content="Fly to the planets, fall through their clouds and land on other worlds. Free for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solarsystemlive.vercel.app/">
+<meta property="og:image" content="https://solarsystemlive.vercel.app/a/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/icon.png">
+<link rel="preload" href="a/f.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Which phone is this? The page starts as the plain Android page, so it still works if this never runs.
+(function (d, n) {
+  var ua = n.userAgent, touch = n.maxTouchPoints > 1, kind = 'android';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch)) kind = 'apple';
+  else if (!/Android/i.test(ua) && !(/Linux/.test(ua) && touch)) kind = 'desk';
+  else if (/musical_ly|BytedanceWebview|trill|ultralite|Instagram|FBAN|FBAV|FB_IAB|Snapchat|; wv\)/i.test(ua)) kind = 'inside';
+  d.className = kind;
+})(document.documentElement, navigator);
+</script>
+<style>
+@font-face{font-family:Host;src:url(a/f.woff2) format("woff2");font-weight:300 800;font-display:swap}
+*{box-sizing:border-box;margin:0;min-width:0}
+:root{--ink:#f4f2ee;--soft:#b3afa8;--line:#2b2927;--sand:#d9c4a0;color-scheme:dark}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Host,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+h1{font-size:clamp(32px,10.8vw,46px);line-height:1.04;font-weight:600;letter-spacing:-.028em}
+h2{font-size:28px;line-height:1.12;font-weight:600;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+/* first screen */
+.sky{height:min(47svh,104vw);object-fit:cover;object-position:50% 30%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.say{padding:6px 22px 0}
+.say>p{margin-top:12px;color:var(--soft);text-wrap:balance}
+.main{display:block;width:100%;margin-top:22px;padding:16px 20px 17px;border:0;border-radius:12px;background:var(--ink);color:#0b0a09;font-weight:600;font-size:18px;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.main:active{background:#cfcbc3}
+.say .facts{font-size:15px;margin-top:12px}
+.plain{background:none;border:0;padding:12px 0;margin:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:16px}
+.addr{color:var(--ink);overflow-wrap:anywhere}
+.qr{display:block;width:148px;border-radius:8px;background:#fff;margin-top:24px}
+[hidden]{display:none!important}
+.when{display:none}
+.android .on-android,.inside .on-inside,.apple .on-apple,.desk .on-desk,html:not([class]) .on-android{display:block}
+.apple .install{display:none}
+
+/* three pictures */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:56px 22px 0;list-style:none}
+.shots img{aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#141312}
+.shots span{display:block;margin-top:9px;font-size:14px;line-height:1.35;color:var(--soft)}
+
+/* install */
+.install{padding:64px 22px 0}
+.install>p{margin-top:12px;color:var(--soft)}
+ol{list-style:none;padding:0;margin-top:26px;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(n);font-size:20px;line-height:1.3;font-weight:600;color:var(--sand)}
+ol b{display:block;font-weight:600;font-size:18px;line-height:1.35}
+ol span{display:block;margin-top:4px;color:var(--soft)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:23px;width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+details p{padding:0 0 18px;color:var(--soft)}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 16px}
+footer{padding:44px 22px 56px}
+footer p{font-size:15px}
+
+@media(min-width:900px){
+  .first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(100vh,860px);align-items:center;max-width:1240px;margin:auto}
+  .first picture{order:2;align-self:stretch;display:flex;align-items:center}
+  .sky{height:auto;aspect-ratio:1080/1130;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 26%,#000 88%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}
+  .say{padding:40px 22px 40px 40px}
+  h1{font-size:64px}.say>p{font-size:19px;max-width:30em}
+  .main{max-width:360px}
+  .shots,.install,footer{max-width:760px;margin-inline:auto;padding-inline:22px}
+  .shots{gap:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="first">
+  <picture><source media="(min-width:900px)" srcset="a/europa-1080.webp"><img class="sky" src="a/europa-720.webp" srcset="a/europa-720.webp 720w,a/europa-1080.webp 1080w" sizes="(max-width:480px) 70vw,100vw" width="720" height="753" fetchpriority="high" alt="Jupiter standing on the horizon, seen from the icy ground of its moon Europa"></picture>
+  <div class="say">
+    <h1>Solar System Live</h1>
+    <p>Fly to the planets, fall through their clouds and land on other worlds.</p>
+
+    <div class="when on-android">
+      <a class="main" id="get" href="/get">Download for Android</a>
+      <p class="facts" id="facts" role="status">Free, 97 MB, for Android 7 or newer. Once it’s installed, you can explore without data.</p>
+    </div>
+
+    <div class="when on-inside">
+      <button class="main" id="out" type="button">Open in my browser</button>
+      <p class="facts">You’re inside another app’s browser, and it may not let you download. Your phone’s own browser will.</p>
+      <p class="facts"><b>Nothing happened?</b> Tap the menu at the top of this screen and choose “Open in browser”, or open Chrome and type <span class="addr">solarsystemlive.vercel.app</span></p>
+      <button class="plain" data-copy type="button">Copy the address</button>
+    </div>
+
+    <div class="when on-apple">
+      <button class="main" id="share" type="button">Send it to a friend on Android</button>
+      <p class="facts" id="shared" role="status">Sorry, this app only runs on Android phones, so it won’t open on an iPhone or iPad.</p>
+    </div>
+
+    <div class="when on-desk">
+      <svg class="qr" role="img" aria-label="Code that opens this page on your phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#000" d="M2 2.5h7m2 0h4m1 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m5 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h4m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h2m1 0h2m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h4m2 0h1m1 0h1m1 0h1m-20 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h2m1 0h2m3 0h1m2 0h1m-28 1h4m1 0h1m6 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m-29 1h1m2 0h6m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h3m-29 1h4m3 0h2m1 0h1m1 0h4m1 0h1m1 0h5m3 0h1m-27 1h2m2 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h2m-29 1h1m1 0h2m10 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m-29 1h1m5 0h3m1 0h4m2 0h1m5 0h1m1 0h2m1 0h2m-29 1h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h1m1 0h4m1 0h1m1 0h2m1 0h1m-28 1h3m2 0h3m1 0h1m1 0h2m4 0h1m1 0h4m2 0h1m1 0h2m-27 1h4m1 0h1m1 0h5m2 0h3m1 0h1m1 0h1m2 0h2m1 0h1m-29 1h1m1 0h1m2 0h4m1 0h3m1 0h1m2 0h2m4 0h1m3 0h2m-28 1h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m-28 1h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m2 0h5m-17 1h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h3m-29 1h7m2 0h1m2 0h2m2 0h5m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h2m4 0h3m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h3m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m6 0h1m1 0h1m3 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m5 0h1m2 0h3m1 0h3m2 0h1m-29 1h1m5 0h1m3 0h1m1 0h7m1 0h2m2 0h1m2 0h1m-28 1h7m1 0h2m1 0h1m3 0h3m1 0h3m2 0h2m1 0h2"/></svg>
+      <p class="facts">This is an app for Android phones. Point your phone’s camera at the code, or type <span class="addr">solarsystemlive.vercel.app</span> on your phone.</p>
+      <p class="facts"><a href="/get">Save the app file on this computer instead</a> (97 MB)</p>
+    </div>
+  </div>
+</section>
+
+<ul class="shots">
+  <li><img src="a/canyon.webp" width="480" height="640" loading="lazy" alt="The Grand Canyon from the air, in morning light"><span>Drop into the Grand Canyon</span></li>
+  <li><img src="a/eagle.webp" width="480" height="640" loading="lazy" alt="The Apollo 11 lander over the Moon’s craters"><span>Follow Apollo 11</span></li>
+  <li><img src="a/saturn.webp" width="480" height="640" loading="lazy" alt="Saturn and its rings, close up"><span>Fly past Saturn’s rings</span></li>
+</ul>
+
+<section class="install" id="install">
+  <h2>How to install it</h2>
+  <p>The app isn’t on the Play Store, so your phone will warn you and ask you to confirm. It does that for every app from outside the store. Only install the file you got from this page.</p>
+  <ol>
+    <li><div><b>Download the file</b><span>If your browser says the file might be harmful, choose “Download anyway”.</span></div></li>
+    <li><div><b>Open it when it finishes</b><span>Tap it in your notifications, or look for Solar-System-Live in your Downloads.</span></div></li>
+    <li><div><b>Allow the install</b><span>Tap Settings, turn on “Allow from this source”, go back and tap Install. You can turn it off again afterwards.</span></div></li>
+    <li><div><b>Let Play Protect scan it</b><span>If Google offers to check the app first, say yes. Then open it and go.</span></div></li>
+  </ol>
+  <h3>If something gets in the way</h3>
+  <details><summary>My Samsung blocks it</summary><p>Open Settings, then Security and privacy, then Auto Blocker, and turn it off. Install the app, then turn Auto Blocker back on.</p></details>
+  <details><summary>The download stopped halfway</summary><p>Open your browser’s downloads and tap resume. It can carry on from where it stopped, so you don’t pay for the same data twice.</p></details>
+  <details><summary>There isn’t enough space</summary><p>Have about 250 MB free while you install. You can delete the downloaded file afterwards.</p></details>
+  <details><summary>What can the app see on my phone?</summary><p>It never asks for your contacts, camera, microphone or location, and there’s no account to make. It uses the internet only for updates and the sharper maps you choose to download.</p></details>
+</section>
+</main>
+
+<footer>
+  <details><summary>Credits</summary>
+    <p>Every picture on this page is from the app. Planet maps come from NASA, ESA and the USGS, with parts of the ground, clouds and close-up detail generated. NASA and ESA don’t endorse this app.</p>
+    <p>Jupiter and Saturn: NASA/ESA Hubble OPAL program (PI: Simon) and STScI. Europa: NASA/JPL/USGS. Moon: NASA/GSFC/Arizona State University/USGS and JAXA/SELENE.</p>
+    <p>Canyon: © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, colours adjusted. Heights: 3DEP data courtesy of the U.S. Geological Survey.</p>
+    <p>Music in the app: “Ambient 1” and “Ambient 3” by Nikola Whallon, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited. Wind and thunder made from a Mars recording: NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaero.</p>
+    <p><a href="https://github.com/Ayomide716/solar-system-files/blob/main/CREDITS.md">The full list of sources and licences</a></p>
+  </details>
+</footer>
+
+<script>
+{
+  const HOME = 'https://solarsystemlive.vercel.app/', $ = id => document.getElementById(id);
+
+  $('get').addEventListener('click', () => {
+    setTimeout(() => { $('facts').textContent = 'Your download should be starting. You can follow it in your notifications. If nothing happens, tap the button once more, or open this page in Chrome.'; }, 600);
+  });
+
+  // Asks Android to open this page in the phone's own browser. It goes through a hidden frame,
+  // so if the app refuses, this page stays where it is and the written steps are still there.
+  $('out').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.hidden = true;
+    f.src = 'intent://' + HOME.slice(8) + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    document.body.append(f);
+    setTimeout(() => f.remove(), 3000);
+  });
+
+  async function copy() {
+    try { await navigator.clipboard.writeText(HOME); return true; } catch {}
+    const t = document.createElement('textarea');
+    t.value = HOME; t.style.cssText = 'position:fixed;top:0;opacity:0'; t.readOnly = true;
+    document.body.append(t); t.select(); t.setSelectionRange(0, 99);
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  }
+  document.querySelector('[data-copy]').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    b.textContent = await copy() ? 'Copied. Now paste it in Chrome.' : 'It didn’t copy, so please type the address above.';
+  });
+
+  $('share').addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: 'Solar System Live', url: HOME }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    $('shared').textContent = await copy() ? 'The link is copied. Paste it in a message to your friend.' : 'Send them this address: solarsystemlive.vercel.app';
+  });
+}
+</script>
+</body>
+</html>
